@@ -1,15 +1,14 @@
-apiVersion: v1
+apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: nginx
+  name: nginx-deployment
   labels:
     project: roboshop
 spec:
   replicas: 3
   selector:
-    matchlabels:
+    matchLabels:
       project: roboshop
-  #pod
   template:
     metadata:
       labels:
@@ -17,7 +16,28 @@ spec:
     spec:
       containers:
       - name: nginx
-        image: nginx:latest
+        image: nginx:1.14.2
         ports:
         - containerPort: 80
 
+
+#Service
+
+apiVersion: v1
+kind: Service
+metadata:
+  name: my-service
+  labels:
+    project: roboshop
+spec:
+  type: NodePort
+  selector:
+    prject: roboshop
+    component: frontend
+
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 80
+      nodePort: 3
+ 
