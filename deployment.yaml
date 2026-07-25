@@ -39,5 +39,5 @@ spec:
     - protocol: TCP
       port: 80
       targetPort: 80
-      NodePort: 32001
+      nodePort: 30007
  
